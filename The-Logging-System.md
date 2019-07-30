@@ -1,3 +1,4 @@
+## Introduction
 The logging system in HBestEngine is based on [spdlog](https://github.com/gabime/spdlog) which is a fast C++ logging library. You can check the [documentation](https://github.com/gabime/spdlog/wiki) for more information.
 
 Here's the hierarchy of the logging system in HBestEngine:
@@ -16,7 +17,8 @@ The default global logging format defined in `HBestEngine::Log::Init()`is someth
 
 The engine defines two loggers for logging, one is for engine logging called `s_CoreLogger`, the other is for game logging called `s_ClientLogger`.
 
-All available logging functions are wrapped into various macros, you can simply log a message by calling the corresponding macro listed in the Log.h.
+## Usage
+All available logging functions are wrapped into various macros, you can simply log a message by calling the corresponding macro listed in the Log.h:
 
 ```cpp
 // Engine logging
@@ -27,6 +29,6 @@ int a = 5;
 HBE_INFO("Hello! Var={0}", a);
 ```
 
-**The initialization function `HBestEngine::Log::Init();` MUST be called somewhere before calling any logging macros!**
+**Note:** The initialization function `HBestEngine::Log::Init();` MUST be called somewhere before calling any logging macros!
 
 
