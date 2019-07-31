@@ -1,4 +1,4 @@
-The basic engine hierarchy is like this:
+The basic engine hierarchy looks like below:
 
 ```
 └--HBestEngine
@@ -8,6 +8,10 @@ The basic engine hierarchy is like this:
             ├--Application.h
             ├--Core.h
             ├--EntryPoint.h
+            ├--Window.h
+        └--Platform
+            ├--WindowsWindow.cpp
+            ├--WindowsWindow.h
         ├--HBestEngine.h 
     └--vender
 └--Sandbox
@@ -15,12 +19,19 @@ The basic engine hierarchy is like this:
         ├--Sandbox.cpp
 ```
 
-The core.h defines a set of global macros including `HBE_API`, which is used to export engine classes, used by the entire engine project (HBestEngine).
+## Core.h
+It defines a set of global macros including `HBE_API`, which is used to export engine classes, used by the entire engine project (HBestEngine).
 
-The HBestEngine.h contains all the needed engine header files to be included by the game project (Sandbox).
+## HBestEngine.h
+It contains all the needed engine header files to be included by the game project (Sandbox).
 
-The EntryPoint.h defining the `main()` function is included in the HBestEngine.h and will finally be expanded into the SandboxApp.cpp.
+## EntryPoint.h
+It, defining the `main()` function, is included in the HBestEngine.h and will finally be expanded into the SandboxApp.cpp.
 
-The Application.h defines the basic _Application_ class which is inherited by the _Sandbox_ class.
+## Application.h
+It defines the basic _Application_ class which is inherited by the _Sandbox_ class.
+
+## The Main Game Logic
+When the game runs, the execution starts from the `main()` function in the EntryPoint.h. After necessary initialization, the **application** is created via instantiating the *Sandbox* class. Then its constructor will create the **window** via instantiating the *WindowsWindow* class. The actual physical window is created  by GLFW in an Init() function called when the **window** is constructed. After that, the execution enters the while loop so that the game will keep looping to perform all updating tasks until m_bRunning becomes false.
 
 **Note:** All engine APIs should be wrapped in an _HBestEngine_ namespace.
