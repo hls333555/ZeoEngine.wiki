@@ -26,3 +26,5 @@ void Application::OnEvent(Event& e)
     //...
 }
 ```
+
+After that, engine will iterate backwards through the layer stack to handle events until a break is called if the event is handled. See documentation in layer.h for more information related to layers.
