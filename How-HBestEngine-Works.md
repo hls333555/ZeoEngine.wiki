@@ -34,4 +34,8 @@ It defines the basic _Application_ class which is inherited by the _Sandbox_ cla
 ## The Main Game Logic
 When the game runs, the execution starts from the `main()` function in the EntryPoint.h. After necessary initialization, the **application** is created via instantiating the *Sandbox* class. Then its constructor will create the **window** via instantiating the *WindowsWindow* class. The actual physical window is created  by GLFW in an Init() function called when the **window** is constructed. After that, the execution enters the while loop so that the game will keep looping to perform all updating tasks until m_bRunning becomes false.
 
+The updating tasks include:
+* Layers: [The Layer System](https://github.com/hls333555/HBest-Engine/wiki/The-Layer-System)
+* Window
+
 **Note:** All engine APIs should be wrapped in an _HBestEngine_ namespace.
