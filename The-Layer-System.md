@@ -2,6 +2,9 @@ Here's the hierarchy of the layer system in HBestEngine:
 
 ```
 └--Engine
+    └--ImGui
+        ├--ImGuiLayer.cpp
+        ├--ImGuiLayer.h
     ├--Layer.cpp
     ├--Layer.h
     ├--LayerStack.cpp
@@ -15,3 +18,6 @@ During the main game loop, each layer will be updated in the order that it is ap
 As for events, the order will be reverse. Consider the case that you click the mouse on a button, the first layer that should receive that event is actually the last rendered layer containing the button, if you decide to handle the event and mark it "handled", it does not need to get propagated further down the _layer stack_ into the other layers such as the 3D game world.
 
 In general, the update process is going **forwards** through the list to render and update things (check `Application::Run()`) and going **backwards** from the topmost to handle events (check `Application::OnEvent()`).
+
+## Current Implemented Layers
+* ImGui Layer
