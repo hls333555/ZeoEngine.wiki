@@ -28,3 +28,5 @@ void Application::OnEvent(Event& e)
 ```
 
 After that, engine will iterate backwards through the _layer stack_ to handle events until a break is called if the event is handled. Check [The Layer System](https://github.com/hls333555/HBest-Engine/wiki/The-Layer-System) for more information.
+
+![image](https://github.com/hls333555/HBest-Engine/blob/master/images/EventSystem.png)
