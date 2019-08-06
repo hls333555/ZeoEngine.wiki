@@ -11,4 +11,4 @@ Here's the hierarchy:
         ├--OpenGLBuffer.h
 ```
 
-The base abstract class _VertexBuffer_ and _IndexBuffer_ both have a static create function individually which will instantiate rendererAPI-dependent VertexBuffer and IndexBuffer based on the selected RendererAPI. You are supposed to create VBO and IBO by calling `VertexBuffer::Create()` and `IndexBuffer::Create()` respectively.
+The base abstract class _VertexBuffer_ and _IndexBuffer_ both have a static create function individually which will instantiate VertexBuffer and IndexBuffer classes based on the selected renderer API. You are supposed to create VBO and IBO by calling `VertexBuffer::Create()` and `IndexBuffer::Create()` respectively.
