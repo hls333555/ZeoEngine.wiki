@@ -10,7 +10,7 @@ Here's the hierarchy:
         ├--OpenGLContext.h
 ```
 
-Render context is used to initialize graphics API per platform, for OpenGL API, it looks like this:
+Render context is used to initialize renderer API per platform, for OpenGL, it looks like this:
 ```cpp
 glfwMakeContextCurrent(m_WindowHandle);
 int status = gladLoadGL();
