@@ -27,9 +27,9 @@ while (m_bRunning)
     Renderer::BeginScene();
 
     m_BlueShader->Bind();
-    Renderer::Submit(m_SquareVAO);
+    Renderer::Submit(m_BlueShader, m_SquareVAO);
     m_Shader->Bind();
-    Renderer::Submit(m_VAO);
+    Renderer::Submit(m_Shader, m_VAO);
 
     Renderer::EndScene();
     
@@ -37,3 +37,19 @@ while (m_bRunning)
 }
 ```
 The current active renderer API - `s_RendererAPI` is stored In the *RenderCommand* class as a static member that will decide which function to call per renderer API (OpenGL, Vulkan etc.). For instance, if current active renderer API is set to OpenGL, `OpenGLRendererAPI::DrawIndexed()` will be automatically called by that *RenderCommand* class when `Renderer::Submit()` is invoked to issue a draw call.
+
+Here's an overview of what `Renderer::Submit()` looks like:
+```cpp
+void Renderer::Submit(const std::shared_ptr<Shader> shader, const std::shared_ptr<VertexArray>& vertexArray)
+{
+    // Bind the shader
+    shader->Bind();
+    // Send VP to GPU
+    shader->UploadUniformMat4("u_ViewProjection", m_SceneData->ViewProjectionMatrix);
+
+    // Bind the VAO
+    vertexArray->Bind();
+    // Issue a draw call
+    RenderCommand::DrawIndexed(vertexArray);
+}
+```
