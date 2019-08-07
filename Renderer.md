@@ -26,9 +26,7 @@ while (m_bRunning)
 
     Renderer::BeginScene();
 
-    m_BlueShader->Bind();
     Renderer::Submit(m_BlueShader, m_SquareVAO);
-    m_Shader->Bind();
     Renderer::Submit(m_Shader, m_VAO);
 
     Renderer::EndScene();
@@ -40,13 +38,15 @@ The current active renderer API - `s_RendererAPI` is stored In the *RenderComman
 
 Here's an overview of what `Renderer::Submit()` looks like:
 ```cpp
-void Renderer::Submit(const std::shared_ptr<Shader> shader, const std::shared_ptr<VertexArray>& vertexArray)
+void Renderer::Submit(const std::shared_ptr<Shader> shader, const std::shared_ptr<VertexArray>& vertexArray, const glm::mat4& transform)
 {
     // Bind the shader
     shader->Bind();
-    // Send VP to GPU
+    // Send ViewProjectionMatrix to GPU
     // The ViewProjectionMatrix is set from camera which is passed by Renderer::BeginScene()
     shader->UploadUniformMat4("u_ViewProjection", m_SceneData->ViewProjectionMatrix);
+    // Send ModelMatrix to GPU
+    shader->UploadUniformMat4("u_Transform", transform);
 
     // Bind the VAO
     vertexArray->Bind();
