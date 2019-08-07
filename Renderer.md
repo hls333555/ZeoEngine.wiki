@@ -26,7 +26,7 @@ while (m_bRunning)
 
     Renderer::BeginScene();
 
-    Renderer::Submit(m_BlueShader, m_SquareVAO);
+    Renderer::Submit(m_flatColorShader, m_SquareVAO, transform);
     Renderer::Submit(m_Shader, m_VAO);
 
     Renderer::EndScene();
