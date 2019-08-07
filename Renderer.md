@@ -45,6 +45,7 @@ void Renderer::Submit(const std::shared_ptr<Shader> shader, const std::shared_pt
     // Bind the shader
     shader->Bind();
     // Send VP to GPU
+    // The ViewProjectionMatrix is set from camera which is passed by Renderer::BeginScene()
     shader->UploadUniformMat4("u_ViewProjection", m_SceneData->ViewProjectionMatrix);
 
     // Bind the VAO
