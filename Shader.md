@@ -47,3 +47,44 @@ const std::string fragmentSrc = R"(
 
 std::shared_ptr<HBestEngine::Shader> shader;
 shader.reset(HBestEngine::Shader::Create(vertexSrc, fragmentSrc));
+```
+You can also put shader code in a single glsl file (do not forget to add **type tokens** like below):
+```glsl
+// Basic Texture Shader
+
+#type vertex
+#version 330 core
+
+layout(location = 0) in vec3 a_Position;
+layout(location = 1) in vec2 a_TexCoord;
+
+out vec2 v_TexCoord;
+
+uniform mat4 u_ViewProjection;
+uniform mat4 u_Transform;
+
+void main()
+{
+	gl_Position = u_ViewProjection * u_Transform * vec4(a_Position, 1.f);
+	v_TexCoord = a_TexCoord;
+}
+
+#type fragment
+#version 330 core
+
+in vec2 v_TexCoord;
+
+layout(location = 0) out vec4 color;
+
+uniform sampler2D u_Texture;
+
+void main()
+{
+	color = texture(u_Texture, v_TexCoord);
+}
+```
+and load it (make sure the file path matches):
+```cpp
+std::shared_ptr<HBestEngine::Shader> textureShader;
+textureShader.reset(HBestEngine::Shader::Create("assets/shaders/Texture.glsl"));
+```
