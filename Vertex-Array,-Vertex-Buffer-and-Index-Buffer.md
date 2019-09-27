@@ -21,8 +21,8 @@ Here's an example on how to create and use them:
 
 ```cpp
 // Vertex Array
-std::shared_ptr<HBestEngine::VertexArray> VAO;
-VAO.reset(HBestEngine::VertexArray::Create());
+std::shared_ptr<ZeoEngine::VertexArray> VAO;
+VAO.reset(ZeoEngine::VertexArray::Create());
 
 float vertices[] = {
     -0.5f, -0.5f, 0.f, 0.8f, 0.2f, 0.8f, 1.f,
@@ -31,13 +31,13 @@ float vertices[] = {
 };
 
 // Vertex Buffer
-std::shared_ptr<HBestEngine::VertexBuffer> VBO;
-VBO.reset(HBestEngine::VertexBuffer::Create(vertices, sizeof(vertices)));
+std::shared_ptr<ZeoEngine::VertexBuffer> VBO;
+VBO.reset(ZeoEngine::VertexBuffer::Create(vertices, sizeof(vertices)));
 
 // Vertex Buffer Layout
-HBestEngine::BufferLayout layout = {
-    { HBestEngine::ShaderDataType::Float3, "a_Position" },
-    { HBestEngine::ShaderDataType::Float4, "a_Color" }
+ZeoEngine::BufferLayout layout = {
+    { ZeoEngine::ShaderDataType::Float3, "a_Position" },
+    { ZeoEngine::ShaderDataType::Float4, "a_Color" }
 };
 VBO->SetLayout(layout);
 VAO->AddVertexBuffer(VBO);
@@ -47,7 +47,7 @@ uint32_t indices[] = {
 };
 
 // Index Buffer
-std::shared_ptr<HBestEngine::IndexBuffer> IBO;
-IBO.reset(HBestEngine::IndexBuffer::Create(indices, sizeof(indices) / sizeof(uint32_t)));
+std::shared_ptr< ZeoEngine::IndexBuffer> IBO;
+IBO.reset(ZeoEngine::IndexBuffer::Create(indices, sizeof(indices) / sizeof(uint32_t)));
 VAO->SetIndexBuffer(IBO);
 ```
