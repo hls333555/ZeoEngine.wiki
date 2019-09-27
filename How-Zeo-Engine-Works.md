@@ -53,4 +53,4 @@ The updating tasks include:
 * Layers: [The Layer System](https://github.com/hls333555/ZeoEngine/wiki/The-Layer-System)
 * Window
 
-**Note:** All engine APIs should be wrapped in an _ ZeoEngine_ namespace.
+**Note:** All engine APIs should be wrapped in an _ZeoEngine_ namespace.
