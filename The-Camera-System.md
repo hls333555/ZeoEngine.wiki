@@ -9,7 +9,7 @@ Here's the hierarchy:
 ```
 To use the orthographic camera, simply add an _OrthographicCameraController_ to a layer and the code may look like this:
 ```cpp
-class ExampleLayer : public HBestEngine::Layer
+class ExampleLayer : public ZeoEngine::Layer
 {
 public:
     ExampleLayer()
@@ -19,24 +19,24 @@ public:
 	// ...
     }
 
-    virtual void OnUpdate(HBestEngine::DeltaTime dt) override
+    virtual void OnUpdate(ZeoEngine::DeltaTime dt) override
     {
 	m_CameraController.OnUpdate(dt);
 	
-	HBestEngine::RenderCommand::Clear();
-	HBestEngine::Renderer::BeginScene(m_CameraController.GetCamera());
+	ZeoEngine::RenderCommand::Clear();
+	ZeoEngine::Renderer::BeginScene(m_CameraController.GetCamera());
 	// ...
-	HBestEngine::Renderer::EndScene();
+	ZeoEngine::Renderer::EndScene();
     }
 	
-    virtual void OnEvent(HBestEngine::Event& event) override
+    virtual void OnEvent(ZeoEngine::Event& event) override
     {
 	m_CameraController.OnEvent(event);
 	// ...
     }
 	
 private:
-    HBestEngine::OrthographicCameraController m_CameraController;
+    ZeoEngine::OrthographicCameraController m_CameraController;
     // ...
 }
 ```
