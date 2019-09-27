@@ -14,7 +14,7 @@ Render context is used to initialize renderer API per platform, for OpenGL, it l
 ```cpp
 glfwMakeContextCurrent(m_WindowHandle);
 int status = gladLoadGL();
-HBE_CORE_ASSERT(status, "Failed to initialize Glad!");
+ZE_CORE_ASSERT(status, "Failed to initialize Glad!");
 ```
 For OpenGL in Windows, here's the code to instantiate OpenGLContext in **WindowsWindow.cpp**:
 ```cpp
