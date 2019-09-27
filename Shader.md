@@ -45,8 +45,8 @@ const std::string fragmentSrc = R"(
     }
 )";
 
-std::shared_ptr<HBestEngine::Shader> shader;
-shader.reset(HBestEngine::Shader::Create(vertexSrc, fragmentSrc));
+std::shared_ptr<ZeoEngine::Shader> shader;
+shader.reset(ZeoEngine::Shader::Create(vertexSrc, fragmentSrc));
 ```
 You can also put shader code in a single glsl file (do not forget to add **type tokens** like below):
 ```glsl
@@ -85,6 +85,6 @@ void main()
 ```
 and load it (make sure the file path matches):
 ```cpp
-std::shared_ptr<HBestEngine::Shader> textureShader;
-textureShader.reset(HBestEngine::Shader::Create("assets/shaders/Texture.glsl"));
+std::shared_ptr<ZeoEngine::Shader> textureShader;
+textureShader.reset(ZeoEngine::Shader::Create("assets/shaders/Texture.glsl"));
 ```
