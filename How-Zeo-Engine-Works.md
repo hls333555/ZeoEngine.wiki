@@ -26,16 +26,17 @@ The basic engine hierarchy looks like below:
         ├--SandboxApp.cpp
 ```
 
-## Core.h
+## Core Files
+### Core.h
 It defines a set of global macros including assertions, smart pointers etc.
 
-## ZeoEngine.h
+### ZeoEngine.h
 It contains all the needed engine header files to be included by the game project (Sandbox).
 
-## EntryPoint.h
+### EntryPoint.h
 It, defining the `main()` function, should be included once in certain cpp file of sandbox project.
 
-## Application.h
+### Application.h
 It defines the basic _Application_ class which is inherited by the _Sandbox_ class.
 
 ## How to Get Core Singletons
