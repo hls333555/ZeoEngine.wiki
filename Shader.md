@@ -9,10 +9,11 @@ Here's the hierarchy:
         ├--OpenGLShader.cpp
         ├--OpenGLShader.h
 ```
-The base abstract class _Shader_ has a static create function which will instantiate _Shader_ classes based on the selected renderer API.
+The base abstract class _Shader_ has a static `Create(...)` method which will instantiate particular _Shader_ class based on current renderer API.
 
 Here's an example on how to create it:
 ```cpp
+// Shader sources
 const std::string vertexSrc = R"(
     #version 330 core
 
@@ -45,10 +46,10 @@ const std::string fragmentSrc = R"(
     }
 )";
 
-std::shared_ptr<ZeoEngine::Shader> shader;
-shader.reset(ZeoEngine::Shader::Create(vertexSrc, fragmentSrc));
+// Create shader
+ZeoEngine::Ref<ZeoEngine::Shader> shader = ZeoEngine::Shader::Create(vertexSrc, fragmentSrc);
 ```
-You can also put shader code in a single glsl file (do not forget to add **type tokens** like below):
+You can also put shader sources in a single glsl file (do not forget to add **type tokens** like below):
 ```glsl
 // Basic Texture Shader
 
@@ -65,8 +66,8 @@ uniform mat4 u_Transform;
 
 void main()
 {
-	gl_Position = u_ViewProjection * u_Transform * vec4(a_Position, 1.f);
-	v_TexCoord = a_TexCoord;
+    gl_Position = u_ViewProjection * u_Transform * vec4(a_Position, 1.f);
+    v_TexCoord = a_TexCoord;
 }
 
 #type fragment
@@ -80,11 +81,10 @@ uniform sampler2D u_Texture;
 
 void main()
 {
-	color = texture(u_Texture, v_TexCoord);
+    color = texture(u_Texture, v_TexCoord);
 }
 ```
 and load it (make sure the file path matches):
 ```cpp
-std::shared_ptr<ZeoEngine::Shader> textureShader;
-textureShader.reset(ZeoEngine::Shader::Create("assets/shaders/Texture.glsl"));
+ZeoEngine::Ref<ZeoEngine::Shader> textureShader = ZeoEngine::Shader::Create("assets/shaders/Texture.glsl");
 ```
