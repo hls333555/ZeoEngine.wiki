@@ -11,6 +11,7 @@ Here's the hierarchy:
 ```
 The base abstract class _Shader_ has a static `Create(...)` method which will instantiate particular _Shader_ class based on current renderer API.
 
+## Usage
 Here's an example on how to create it:
 ```cpp
 // Shader sources
