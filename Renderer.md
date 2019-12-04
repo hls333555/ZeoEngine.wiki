@@ -23,7 +23,7 @@ The whole rendering stuff is initiated from `Renderer::Init()` called in the cto
 It is the base class for rendering.
 
 ### _RenderCommand_ class
-Basically, it is a wrapper class for dispatching rendering calls on platform basis. It is a highly abstracted class for issuing rendering calls in a generic way. (see [Polymorphism in Rendering](https://github.com/hls333555/ZeoEngine/wiki/Renderer/#polymorphism-in-rendering)) It maintains the static reference to _RendererAPI_ class.
+Basically, it is a wrapper class for dispatching rendering calls on platform basis. It is a highly abstracted class for issuing rendering calls in a generic way (see [Polymorphism in Rendering](https://github.com/hls333555/ZeoEngine/wiki/Renderer/#polymorphism-in-rendering)). It maintains the static reference to _RendererAPI_ class.
 
 ### _RendererAPI_ class
 It is an interface class which is inherited by classes per renderer API and maintains the static reference to current active renderer API (OpenGL, Direct3D, Vulkan etc.). You can access current active renderer API via the static method `Renderer::GetAPI()`. Most of its methods are called by _RenderCommand_ class. All **fundamental** rendering initialization code, which does not include vertex/index buffers generation etc., should go in the overridden method `Init()` of its child classes.
