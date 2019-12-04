@@ -9,7 +9,7 @@ Here's the hierarchy:
         ├--OpenGLShader.cpp
         ├--OpenGLShader.h
 ```
-The base abstract class _Shader_ has a static `Create(...)` method which will instantiate particular _Shader_ class based on current renderer API.
+The base abstract class _Shader_ has several static `Create(...)` methods which will instantiate particular _Shader_ class based on current renderer API.
 
 ## Usage
 Here's an example on how to create it:
