@@ -9,7 +9,7 @@ Here's the hierarchy of the logging system in Zeo Engine:
     ├--Log.h
 ```
 
-The default global logging format defined in `ZeoEngine::Log::Init()`is something like this:
+The default global logging format defined in `Log::Init()`is something like this:
 
 ```
 [13:38:25] ZE: Initialized log!
@@ -18,7 +18,7 @@ The default global logging format defined in `ZeoEngine::Log::Init()`is somethin
 The engine defines two loggers for logging, one is for engine logging called `s_CoreLogger`, the other is for game logging called `s_ClientLogger`.
 
 ## Usage
-All available logging functions are wrapped into various macros, you can simply log a message by calling the corresponding macro listed in the Log.h:
+All available logging functions are wrapped into various macros, you can simply log a message by calling the corresponding macro listed in the **Log.h**:
 
 ```cpp
 // Engine logging
@@ -29,6 +29,6 @@ int a = 5;
 ZE_INFO("Hello! Var={0}", a);
 ```
 
-**Note:** The initialization function `ZeoEngine::Log::Init();` MUST be called somewhere before calling any logging macros!
+**Note:** The initialization function `ZeoEngine::Log::Init();` MUST be called somewhere before calling any logging macros! For now, it is called in `main(...)` function in EntryPoint.h.
 
 
