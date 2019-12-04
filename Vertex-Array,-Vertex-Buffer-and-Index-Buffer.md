@@ -17,6 +17,7 @@ Here's the hierarchy:
 
 The base abstract classes _VertexArray_, _VertexBuffer_ and _IndexBuffer_ both have a static `Create(...)` method individually which will instantiate particular _VertexArray_, _VertexBuffer_ and _IndexBuffer_ classes based on current renderer API.
 
+## Usage
 Here's an example on how to create and use them:
 
 ```cpp
