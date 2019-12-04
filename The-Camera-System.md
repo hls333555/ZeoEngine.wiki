@@ -7,6 +7,8 @@ Here's the hierarchy:
         ├--OrthographicCameraController.cpp
         ├--OrthographicCameraController.h
 ```
+
+## Usage
 To use the orthographic camera, simply add an _OrthographicCameraController_ to a layer and the code may look like this:
 ```cpp
 class ExampleLayer : public ZeoEngine::Layer
