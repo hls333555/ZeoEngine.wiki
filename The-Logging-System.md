@@ -1,4 +1,3 @@
-## Introduction
 The logging system in Zeo Engine is based on [spdlog](https://github.com/gabime/spdlog) which is a fast C++ logging library. You can check the [documentation](https://github.com/gabime/spdlog/wiki) for more information.
 
 Here's the hierarchy of the logging system in Zeo Engine:
