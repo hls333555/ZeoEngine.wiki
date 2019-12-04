@@ -33,7 +33,7 @@ It is the core class dedicated for 2D rendering. All needed buffers, shaders, te
 
 ## Polymorphism in Rendering
 The rendering abstraction for various renderer APIs can be roughly divided into two categories:
-* Static `Create()` method to instantiate an instance based on current renderer API. This way is applied to most of the creation of rendering elements.
+* Static `Create()` method to instantiate an instance based on current renderer API. This way is applied to most of the creation of rendering elements (VertexBuffers, Shaders etc.).
 For example:
 ```cpp
 // RendererAPI.h
