@@ -57,7 +57,7 @@ When the game runs, the execution starts from the `main()` function in the Entry
 
 The updating tasks mainly include:
 * `layer->OnUpdate(dt)`: Performs rendering updates and gameplay updates.
-* `layer->OnImGuiRender`: Renders ImGui UI.
+* `layer->OnImGuiRender()`: Renders ImGui UI.
 * `m_Window->OnUpdate()`: Performs window-based updates.
 
 See [Renderer](https://github.com/hls333555/ZeoEngine/wiki/Renderer), [The Layer System](https://github.com/hls333555/ZeoEngine/wiki/The-Layer-System) for more details.
