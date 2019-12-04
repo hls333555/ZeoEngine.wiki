@@ -6,4 +6,6 @@
 
 * [Shader](https://github.com/hls333555/ZeoEngine/wiki/Shader)
 
+* [Texture](https://github.com/hls333555/ZeoEngine/wiki/Texture)
+
 * [The Camera System](https://github.com/hls333555/ZeoEngine/wiki/The-Camera-System)
