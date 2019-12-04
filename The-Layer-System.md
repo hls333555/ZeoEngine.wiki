@@ -1,4 +1,3 @@
-## Introduction
 Here's the hierarchy of the layer system in Zeo Engine:
 
 ```
